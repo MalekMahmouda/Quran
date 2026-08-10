@@ -199,7 +199,7 @@ function orderedSurahs() {
   if (startSurahId <= 1) return SURAHS;
   const idx = SURAHS.findIndex(s => s.id === startSurahId);
   if (idx === -1) return SURAHS;
-  return [...SURAHS.slice(idx), ...SURAHS.slice(0, idx)];
+  return SURAHS.slice(idx);
 }
 
 function loadProgress() {
@@ -262,11 +262,11 @@ function resetAll() {
 }
 
 function doneCount() {
-  return Object.values(progress).filter(p => p && p.heard).length;
+  return orderedSurahs().filter(s => progress[s.id] && progress[s.id].heard).length;
 }
 
 function renderBeadRing() {
-  const total = SURAHS.length, done = doneCount();
+  const total = orderedSurahs().length, done = doneCount();
   const size = 200, cx = size/2, cy = size/2, r = size/2 - 14;
   const pct = total ? Math.round((done/total)*100) : 0;
   let beads = "";
@@ -446,7 +446,7 @@ function applyOrderStart() {
   const chosen = +document.getElementById("orderStart").value;
   startSurahId = chosen;
   try { localStorage.setItem(ORDER_KEY, String(chosen)); } catch (e) {}
-  renderList();
+  render();
   const name = SURAHS.find(s => s.id === chosen)?.name || "";
   showToast(`هتبدأ دلوقتي من سورة ${name}`);
 }

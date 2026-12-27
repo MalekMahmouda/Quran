@@ -54,22 +54,28 @@
   .reset-row button:hover { color:rgba(243,233,210,0.7); }
   .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); padding:8px 16px; border-radius:999px; font-size:12px; background:#7A2E2E; color:#F3E9D2; opacity:0; transition:opacity .3s; pointer-events:none; }
   .toast.show { opacity:1; }
+
+  /* ui-ux-pro-max pass (Dec 27 2026): touch targets */
+  @media (pointer: coarse) {
+    button, select, input, .view-tabs button, .filters button { min-height: 44px; }
+  }
 </style>
 </head>
 <body>
+<main>
 
 <div class="hero">
-  <div class="hero-title">رحلتي مع القرآن</div>
+  <h1 class="hero-title">رحلتي مع القرآن</h1>
   <div class="hero-sub">علّم على كل سورة سمعتها، وتابع تقدّمك سورة سورة</div>
   <div id="beadRing" style="margin-top:16px;"></div>
   <div class="setup-row">
     <span>سمعت لحد سورة إيه؟</span>
-    <select id="startPoint"></select>
+    <select id="startPoint" aria-label="آخر سورة سمعتها"></select>
     <button id="applyStart">علّم كل اللي قبلها</button>
   </div>
   <div class="setup-row">
     <span>ابدأ الترتيب من سورة:</span>
-    <select id="orderStart"></select>
+    <select id="orderStart" aria-label="ابدأ الترتيب من سورة"></select>
     <button id="applyOrder">تطبيق</button>
   </div>
 </div>
@@ -474,5 +480,6 @@ loadOrderStart();
 populateStartPoint();
 loadProgress();
 </script>
+</main>
 </body>
 </html>
